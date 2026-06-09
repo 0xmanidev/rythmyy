@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://b8f1ign6hpicr"]
+
+[ext_resource type="PackedScene" uid="uid://dfdglmltorqae" path="res://objects/key_listener.tscn" id="1_h3xak"]
+[ext_resource type="PackedScene" uid="uid://dpc13ucm0i8fg" path="res://levels/game_ui.tscn" id="2_l1p8s"]
+[ext_resource type="Texture2D" uid="uid://dokgd824dgnv8" path="res://art/arrow sprite.png" id="2_n0b0m"]
+[ext_resource type="PackedScene" uid="uid://coqj034dvvbeu" path="res://objects/level_editor.tscn" id="4_1wrej"]
+
+[sub_resource type="Environment" id="Environment_i5mjo"]
+background_mode = 3
+glow_enabled = true
+
+[node name="GameLevel" type="Node2D" unique_id=1360217207]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1616516600]
+
+[node name="KeyListener" parent="." unique_id=1875610082 instance=ExtResource("1_h3xak")]
+texture_filter = 1
+position = Vector2(-120, 280)
+scale = Vector2(3, 3)
+texture = ExtResource("2_n0b0m")
+key_name = "button_Q"
+
+[node name="KeyListener2" parent="." unique_id=397081403 instance=ExtResource("1_h3xak")]
+texture_filter = 1
+position = Vector2(-40, 280)
+scale = Vector2(3, 3)
+texture = ExtResource("2_n0b0m")
+frame = 1
+key_name = "button_W"
+
+[node name="KeyListener3" parent="." unique_id=1421543850 instance=ExtResource("1_h3xak")]
+texture_filter = 1
+position = Vector2(40, 280)
+scale = Vector2(3, 3)
+texture = ExtResource("2_n0b0m")
+frame = 2
+key_name = "button_E"
+
+[node name="KeyListener4" parent="." unique_id=13419321 instance=ExtResource("1_h3xak")]
+texture_filter = 1
+position = Vector2(120, 280)
+scale = Vector2(3, 3)
+texture = ExtResource("2_n0b0m")
+frame = 3
+key_name = "button_R"
+
+[node name="GameUI" parent="." unique_id=71513672 instance=ExtResource("2_l1p8s")]
+offset_top = 7.0
+offset_bottom = 7.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1928902001]
+environment = SubResource("Environment_i5mjo")
+
+[node name="LevelEditor" parent="." unique_id=725797151 instance=ExtResource("4_1wrej")]
